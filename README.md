@@ -148,3 +148,8 @@ verbatim), auto-scrolls, and can be cleared with the **Clear** button. If a
 Genius search ever fails, the exact error message lands here first, so you can
 tell whether the token endpoint, the search API, or the page scrape is the
 culprit.
+
+## License
+
+mlyrics is free software released under the **GNU General Public License v3.0**
+(GPL-3.0). See the [LICENSE](LICENSE) file for the full text.

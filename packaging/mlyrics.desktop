@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=mlyrics
+GenericName=Lyrics Finder
+Comment=Find and embed lyrics into your music files
+Exec=/opt/mlyrics/mlyrics
+Icon=/opt/mlyrics/mlyrics.png
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+StartupNotify=true
+StartupWMClass=mlyrics

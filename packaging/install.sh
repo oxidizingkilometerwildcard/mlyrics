@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install mlyrics on the target device (Arch Linux / any freedesktop Linux).
 # Run from the unpacked bundle directory, i.e. the directory containing
-# dist/, packaging/ and ico to use/. Installs the binary + icon into
+# dist/ and packaging/. Installs the binary + icon into
 # /opt/mlyrics and registers a launcher in the current user's app menu.
 set -euo pipefail
 cd "$(dirname "$0")/.."

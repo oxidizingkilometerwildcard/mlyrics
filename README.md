@@ -5,14 +5,8 @@ them into the audio files themselves. Works like MediaHuman Lyrics Finder:
 pick a folder, hit **Find Lyrics**, review the results, **Save All**.
 
 It is built with PySide6 (Qt6), so it follows your desktop theme automatically
-(including the `qt6ct` theme when `QT_QPA_PLATFORMTHEME=qt6ct` is set).
-
-The standalone (frozen) build searches both its bundled Qt plugins and the
-system Qt plugin directories, so distro-installed platform themes (`kde`,
-`qt6ct`, GTK3) work too. Just make sure `QT_QPA_PLATFORMTHEME` reaches the app
-— e.g. via Hyprland's `hl.env`, `~/.config/environment.d/`, or
-`/etc/environment`. If your Qt theme needs an Arch system package such as
-`kdeintegration` or `qt6ct`, install it on the machine that *runs* the app.
+(including the `qt6ct` theme when `QT_QPA_PLATFORMTHEME=qt6ct` is set). See
+[Theming](#theming) for details.
 
 ## Features
 
@@ -43,60 +37,16 @@ pip install -r requirements.txt
 python main.py
 ```
 
-## Build a standalone binary (no Python needed on the target)
+## Theming
 
-Requires a Linux box (PyInstaller does not cross-compile; build on the same
-distro/arch as the target). The bundled icon is taken from the `ico/` folder;
-its flat `#fcb314` background is removed automatically by the build.
+The app follows your desktop theme automatically. If you use `qt6ct`, set
+`QT_QPA_PLATFORMTHEME=qt6ct` and make sure the variable reaches the app — e.g.
+via Hyprland's `hl.env`, `~/.config/environment.d/`, or `/etc/environment`.
 
-> **glibc caveat:** the binary is linked against the build machine's libc.
-> Standard Arch and most Linux distros use glibc. Do **not** build inside a
-> musl-based container (e.g. Alpine) if the target is glibc — the result will
-> not run there. Build on the target machine itself for guaranteed
-> compatibility.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt -r requirements-build.txt
-packaging/build.sh        # -> dist/mlyrics (one-file executable)
-```
-
-The default build bundles the Qt from the `PySide6` pip wheel. If your
-distro-installed platform theme is rejected by that bundled Qt as
-version-incompatible, build against your system Qt instead (bundled Qt == system
-Qt, so system plugins always match). Requires the distro's `pyside6`/`qt6-base`
-packages (Arch: `sudo pacman -S pyside6`):
-
-```bash
-packaging/build_system.sh # -> dist/mlyrics (built with system Qt)
-```
-
-## Install on another device
-
-Copy the build output to the target machine (e.g. a USB stick):
-
-```bash
-dist/mlyrics
-packaging/mlyrics.png
-packaging/mlyrics.desktop
-```
-
-Then on the target (Arch or any freedesktop Linux):
-
-```bash
-packaging/install.sh      # installs to /opt/mlyrics + registers the launcher
-```
-
-mlyrics now appears in the app menu with your icon. To uninstall:
-
-```bash
-sudo rm -rf /opt/mlyrics && rm ~/.local/share/applications/mlyrics.desktop
-```
-
-Note: the one-file binary unpacks to a temp dir on each launch, adding a few
-seconds to startup. If that matters, switch `mlyrics.spec` to a `onedir`
-build (`COLLECT` + `EXE`) instead.
+The standalone (frozen) build searches both its bundled Qt plugins and the
+system Qt plugin directories, so distro-installed platform themes such as `kde`
+and `qt6ct` work too. If your Qt theme needs an Arch system package such as
+`kdeintegration` or `qt6ct`, install it on the machine that *runs* the app.
 
 ## Genius token (optional)
 
@@ -135,14 +85,14 @@ The app is vim-friendly.
 
 Standard shortcuts still work: `Ctrl+A` select all, `Ctrl+F` find, `Ctrl+S` save all, `Ctrl+O` folder, `Ctrl+N` files, `Ctrl+X` clear, `Ctrl+Shift+,` settings, `Delete` remove.
 
-Press **F1** (or **Help** in the **\u2630** menu) to open the in-app help with the full
+Press **F1** (or **Help** in the toolbar menu) to open the in-app help with the full
 list of hotkeys, the status-column legend and usage tips. The help is generated
 from the same binding table the app uses, so it always matches the actual keys.
 
 ## Logs
 
 Progress messages land in a popup window instead of a permanent dock: open
-**Logs** from the **\u2630** menu in the toolbar. It shows live progress
+**Logs** from the toolbar menu. It shows live progress
 (folder scans, per-source search attempts, HTTP statuses, hits, and any errors
 verbatim), auto-scrolls, and can be cleared with the **Clear** button. If a
 Genius search ever fails, the exact error message lands here first, so you can

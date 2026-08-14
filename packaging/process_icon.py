@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Strip the flat #fcb314 background from the app icon.
 
-Reads the first PNG found in ``ico to use/``, flood-fills the yellow
+Reads the first PNG found in ``packaging/``, flood-fills the yellow
 background (including anti-aliased edges touching it) to transparent,
 scales the result to 512x512, and writes ``packaging/mlyrics.png``.
 Uses only PySide6, which is already a project dependency.
@@ -17,7 +17,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QImage, QPainter
 
 ROOT = Path(__file__).resolve().parent.parent
-ICON_DIRS = (ROOT / "ico", ROOT / "ico to use")
+ICON_DIRS = (ROOT / "packaging",)
 OUT_DIR = ROOT / "packaging"
 OUT = OUT_DIR / "mlyrics.png"
 BG = (252, 195, 20)  # #fcb314
@@ -108,13 +108,14 @@ def main() -> int:
     for icon_dir in ICON_DIRS:
         if icon_dir.is_dir():
             sources = sorted(
-                p for p in icon_dir.iterdir() if p.suffix.lower() in (".png",)
+                p for p in icon_dir.iterdir()
+                if p.suffix.lower() in (".png",) and p.name != OUT.name
             )
             if sources:
                 break
     if not sources:
         print(
-            "No PNG found in ico/ (or ico to use/). "
+            "No source PNG found in packaging/ (e.g. packaging/icon-source.png). "
             "Add your icon there and re-run.",
             file=sys.stderr,
         )

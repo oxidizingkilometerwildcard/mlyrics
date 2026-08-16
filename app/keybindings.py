@@ -18,8 +18,8 @@ from PySide6.QtCore import Qt
 VIM_BINDINGS: dict[str, tuple[list[tuple[str, str]], str | None]] = {
     "j": ([("j", "Move selection down")], "_vim_j"),
     "k": ([("k", "Move selection up")], "_vim_k"),
-    "y": (
-        [("y", "Enter selection (visual) mode; j/k/g/G extend the selection")],
+    "v": (
+        [("v", "Enter selection (visual) mode; j/k/g/G extend the selection")],
         "_enter_visual",
     ),
     "g": ([("g", "Go to top"), ("G", "Go to bottom")], None),

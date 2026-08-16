@@ -25,17 +25,39 @@ only be used for personal, non-commercial purposes per the site's disclaimer.
 
 ## Install
 
+### From source (development)
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-build.txt
 ```
 
-## Run
+Run:
 
 ```bash
 python main.py
 ```
+
+### As a desktop app
+
+The project ships a build pipeline that produces a standalone binary and
+registers it in your app menu with a `.desktop` launcher. Run it from the
+repo root on the machine you want to install mlyrics on:
+
+```bash
+packaging/build.sh     # produces dist/mlyrics (needs PyInstaller from requirements-build.txt)
+packaging/install.sh   # installs to /opt/mlyrics and registers the app menu entry
+```
+
+`install.sh` copies the binary and icon to `/opt/mlyrics`, writes
+`mlyrics.desktop` to `~/.local/share/applications/`, and refreshes the desktop
+database — launch **mlyrics** from your app menu afterwards.
+
+If the bundled Qt build rejects your distro's platform theme plugins, build
+against the system Qt packages instead with `packaging/build_system.sh`
+(a venv created with `--system-site-packages`), then run `packaging/install.sh`
+as usual.
 
 ## Theming
 
@@ -52,7 +74,7 @@ and `qt6ct` work too. If your Qt theme needs an Arch system package such as
 
 LRCLIB works with no setup. To enable the Genius fallback:
 
-1. Go to https://genius.com/api-clients and create a client
+1. Go to <https://genius.com/api-clients> and create a client
 2. Copy the **Client Access Token**
 3. In mlyrics: **Settings** -> paste the token
 
@@ -70,7 +92,7 @@ The app is vim-friendly.
 | Key | Action |
 | --- | ------ |
 | `j` / `k` | move selection down / up |
-| `y` | enter selection (visual) mode; `j`/`k`/`g`/`G` extend the selection |
+| `v` | enter selection (visual) mode; `j`/`k`/`g`/`G` extend the selection |
 | `Esc` | leave visual mode (or exit lyrics editing) |
 | `g` / `G` | go to top / bottom (select to top / bottom in visual mode) |
 | `a` | add music files |

@@ -70,6 +70,15 @@ system Qt plugin directories, so distro-installed platform themes such as `kde`
 and `qt6ct` work too. If your Qt theme needs an Arch system package such as
 `kdeintegration` or `qt6ct`, install it on the machine that *runs* the app.
 
+If the bundled Qt (pip PySide6) is a different minor version than the system
+Qt, Qt rejects the distro platform-theme plugin and the frozen app loses KDE
+colors in its menus/toolbars. mlyrics compensates by parsing your
+`~/.config/kdeglobals` colorscheme directly and applying it app-wide, so the
+window stays on your scheme either way. For fully native rendering (Breeze
+style, not just colors), build against the system Qt with
+`packaging/build_system.sh` (requires `pyside6` and `qt6-base` from pacman)
+instead of `packaging/build.sh`, then install normally.
+
 ## Genius token (optional)
 
 LRCLIB works with no setup. To enable the Genius fallback:

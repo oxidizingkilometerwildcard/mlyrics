@@ -12,9 +12,11 @@ PY="python3"
 VENV=".venv-system"
 if [[ ! -x "$VENV/bin/python" ]]; then
     "$PY" -m venv --system-site-packages "$VENV"
-    "$VENV/bin/python" -m pip install -r requirements-build.txt
 fi
 PY="$VENV/bin/python"
+if ! "$PY" -c "import PyInstaller" 2>/dev/null; then
+    "$PY" -m pip install -r requirements-build.txt
+fi
 
 "$PY" packaging/process_icon.py
 "$PY" -m PyInstaller --noconfirm --clean packaging/mlyrics.spec

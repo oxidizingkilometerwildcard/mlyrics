@@ -55,13 +55,17 @@ def main() -> int:
     QCoreApplication.setOrganizationName("mlyrics")
     QCoreApplication.setApplicationName("mlyrics")
     app = QApplication(sys.argv)
+    theme = colorscheme.load_colors() or colorscheme.from_palette(app.palette())
+    # Apply the scheme to the whole application, not just the styled panes.
+    # In a frozen build the bundled Qt may reject the distro 'kde' platform
+    # theme plugin (version skew after a system Qt update), leaving menus,
+    # toolbars and dialogs on the default palette; setting the palette from
+    # the parsed scheme keeps the entire window on the KDE colors regardless.
+    app.setPalette(colorscheme.widget_palette(theme))
     icon_path = _resource_path("mlyrics.png")
     if icon_path is not None:
         app.setWindowIcon(QIcon(str(icon_path)))
-    window = MainWindow(
-        theme=colorscheme.load_colors()
-        or colorscheme.from_palette(app.palette())
-    )
+    window = MainWindow(theme=theme)
     window.show()
     return app.exec()
 
